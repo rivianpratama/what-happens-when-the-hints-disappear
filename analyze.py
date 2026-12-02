@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Map-clustered statistical analysis, Hero figure, JSON summary, and REPORT.md for this study.
+"""Map-clustered statistical analysis, Hero figure, JSON summary, and REPORT.md for this experiment.
 
 Unit of inference: Matched Map g in {1..N} (N=30; zero route-level pseudoreplication).
 Exports:
@@ -17,10 +17,10 @@ from pathlib import Path
 
 # Auto-delegate to study-local .venv so a local llama-server instance post_command avoids base NumPy/matplotlib ABI mismatch
 _VENV_PY = Path(__file__).resolve().parent / ".venv" / "Scripts" / "python.exe"
-if os.environ.get("STUDY02_VENV_REEXEC") != "1" and _VENV_PY.exists():
+if os.environ.get("ANALYZE_PY_REEXEC") != "1" and _VENV_PY.exists():
     if Path(sys.executable).resolve() != _VENV_PY.resolve():
         _env = dict(os.environ)
-        _env["STUDY02_VENV_REEXEC"] = "1"
+        _env["ANALYZE_PY_REEXEC"] = "1"
         _res = subprocess.run([str(_VENV_PY), *sys.argv], env=_env, check=False)
         sys.exit(_res.returncode)
 
@@ -617,7 +617,7 @@ def plot_hero_figure(summary: dict[str, Any], out_path: Path) -> None:
     )
 
     fig.suptitle(
-        "this study: Saved Context vs. On-Screen Hints — Forked-Memory 2×2 Dissociation",
+        "Saved Context vs. On-Screen Hints: Forked-Memory 2×2 Dissociation",
         fontsize=13.5,
         fontweight="bold",
         y=0.98,
@@ -644,7 +644,7 @@ def collect_cost_summaries() -> list[dict[str, Any]]:
 
 def write_markdown_report(summary: dict[str, Any], out_path: Path) -> None:
     lines: list[str] = []
-    lines.append("# this study Report — Saved Context vs. On-Screen Hints: Where Does AI Skill Live?")
+    lines.append("# Report: Saved Context vs. On-Screen Hints: Where Does AI Skill Live?")
     lines.append("")
     lines.append(f"*Generated: `{summary['generated_at']}` · Dataset seed: `{SEED}` · Unit of inference: matched map $g \\in \\{{1 \\dots 30\\}}$ (zero route-level pseudoreplication).*")
     lines.append("")
@@ -661,7 +661,7 @@ def write_markdown_report(summary: dict[str, Any], out_path: Path) -> None:
     lines.append(f"- **Analytical random-walk baselines:** `3.7%` ($1/3^3$, Layer-1 3-hop routes) · `7.4%` (exact 4-route mean across two 3-hop + two 2-hop routes).")
     lines.append("")
 
-    lines.append("![this study Hero Chart](figures/figure.png)")
+    lines.append("![Hero Chart](figures/figure.png)")
     lines.append("")
 
     lines.append("## 2. 2×2 Route Completion Matrix & Paired Inference (Intent-to-Treat, Map-Clustered)")
@@ -784,7 +784,7 @@ def write_markdown_report(summary: dict[str, Any], out_path: Path) -> None:
                 f"| {cs.get('reasoning_tokens', 0):,} | ${float(cs.get('effective_cost_usd', 0.0)):.5f} "
                 f"| ${float(cs.get('local_elec_usd', 0.0)):.5f} |"
             )
-        lines.append(f"| **Total Logged in this study** | — | — | — | — | — | **${total_api:.5f}** | — |")
+        lines.append(f"| **Total Logged in this experiment** | — | — | — | — | — | **${total_api:.5f}** | — |")
         lines.append("")
 
     lines.append("## 6. Qualitative Audit: Sample Frozen Memory Notes (`map_01`)")
